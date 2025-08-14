@@ -1,0 +1,1105 @@
+% abtex2-modelo-artigo.tex, v-1.9.2 laurocesar
+% Copyright 2012-2014 by abnTeX2 group at http://abntex2.googlecode.com/ 
+%
+
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Artigo Acadêmico em conformidade com
+% ABNT NBR 6022:2003: Informação e documentação - Artigo em publicação 
+% periódica científica impressa - Apresentação
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	article,			% indica que é um artigo acadêmico
+	11pt,				% tamanho da fonte
+	oneside,			% para impressão apenas no verso. Oposto a twoside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE % títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	sumario=tradicional
+	]{abntex2}
+
+
+% ---
+% PACOTES
+% ---
+
+% ---
+% Pacotes fundamentais 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{nomencl} 			% Lista de simbolos
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+
+
+% ---
+		
+% ---
+% Pacotes adicionais, usados apenas no âmbito do Modelo Canônico do abnteX2
+% ---
+\usepackage{lipsum}				% para geração de dummy text
+% ---
+		
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+% ---
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\titulo{Tópicos em Mecânica Clássica}
+\autor{Marcos Pereira}
+\local{Brasil}
+\data{15/05/2018}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={Tópicos em Mecânica Clássica},
+	    pdfcreator={Marcos Pereira},
+		pdfkeywords={mecânica clássica}{potential}{noninertial}{holonomicsconstraints}{topicos}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ---
+% Altera as margens padrões
+% ---
+\setlrmarginsandblock{3cm}{3cm}{*}
+\setulmarginsandblock{3cm}{3cm}{*}
+\checkandfixthelayout
+% ---
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% Espaçamento simples
+\SingleSpacing
+
+
+%personalizados
+\usepackage{amsmath,mathptm,mathrsfs,esint,bm,bbold,bbold}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\I}{i}
+\DeclareMathOperator{\e}{e}
+\DeclareMathOperator{\Div}{div}
+%\numberwithin{equation}{subsection} %IMPORTANTE
+\usepackage{caption}
+\DeclareCaptionType{eqsub}[][List of equations]
+\captionsetup[eqsub]{labelformat=empty}
+%plot
+\newtheorem{defi}{Definição}
+\newtheorem{teo}{Teorema}
+\usepackage{braket}
+\usepackage{siunitx}
+\numberwithin{equation}{subsection}
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+
+%---
+%
+% Se desejar escrever o artigo em duas colunas, descomente a linha abaixo
+% e a linha com o texto ``FIM DE ARTIGO EM DUAS COLUNAS''.
+% \twocolumn[    		% INICIO DE ARTIGO EM DUAS COLUNAS
+%
+%---
+% página de titulo
+\maketitle
+
+% resumo em português
+\begin{resumoumacoluna}
+O estado físico de um sistema mecânico pode ser completamente descrito pelas posições e velocidades das partículas constituintes do sistema. Há uma relação entre as acelerações, velocidades e coordenadas das partículas desse sistema encontrada a partir do princípio de Hamilton que permitiu a construção de um formalismo poderoso para a análise de sistemas mecânicos mantendo equivalência com os resultados obtidos pela mecânica Newtoniana.
+
+A partir do princípio de Hamilton podemos analisar quantitativamente esses sistemas com a vantagem de não precisarmos utilizar vetores, ao contrário da mecânica Newtoniana, trabalhamos com escalares o que simplifica consideravelmente as soluções de sistemas mais complexos.
+ \vspace{\onelineskip}
+ 
+ \noindent
+ \textbf{Palavras-chaves}: mecânica clássica. referenciais não inerciais. determinação de energia potencial. vínculos holonômicos. cálculo de variações.
+\end{resumoumacoluna}
+
+% ]  				% FIM DE ARTIGO EM DUAS COLUNAS
+% ---
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Introdução
+% ----------------------------------------------------------
+\section*{Introdução}
+
+\addcontentsline{toc}{section}{Introdução}
+Um sistema mecânico definido num referencial isotrópico e homogêneo pode ser completamente descrito pela segunda lei de Newton que estabelece uma relação entre a variação do momento com a dinâmica do sistema. Quando utiliza-se a mecânica Newtoniana, normalmente consideram-se casos simples onde o sistema desenvolve-se de maneira comportada e não há restrições nem condições muito complicadas impostas ao movimento. No entanto, existem sistemas mecânicos que não são tão comportados como os usualmente descritos pela mecânica newtoniana, o princípio de Hamilton permitiu uma forma geral e mais ampla para tratar qualquer tipo de sistema.
+
+A mecânica analítica possui equivalência com a Newtoniana, porém, esta apresenta vantagem sobre a Newtoniana por abrir mão de grandezas vetoriais e ser completamente fundamentada sobre o cálculo variacional. 
+
+\section{Dinâmica de Hamilton e Equações de Movimento}\label{sec1}
+\subsection{Princípio de Hamilton}
+Seja $S$ um sistema mecânico com $N$ partículas definido em um sistema de coordenadas n-dimensional, definimos o grau de liberdade como o produto $nN$, ou seja, a quantidade de parâmetros que necessários para descrever unicamente o sistema\cite{landau}. Se for possível determinar todas as coordenadas e velocidades para um dado instante $t$ o sistema poderá ser descrito pela função implícita
+\begin{displaymath}
+f(q_i,\dot{q}_i,t)=0
+\end{displaymath}
+um resultado muito semelhante é encontrado em sistemas termodinâmicos
+\begin{displaymath}
+f(P,V,T)=0
+\end{displaymath}
+a equação de estado de fluidos, uma função de estado que define unicamente o sistema termodinâmico a partir das variáveis macroscópicas $P,V,T$. Uma relação entre o conjunto de acelerações, velocidades e coordenadas dos elementos do sistema mecânico em análise pode ser encontrada a partir de equações diferenciais de segunda ordem que envolva a coordenada e suas derivadas temporais.
+\bigbreak
+Seja $\mathfrak{E}$ o estado físico do sistema, a Lagrangiana desse sistema $L$ é um mapeamento
+$$L:\mathfrak{E}\to \mathbb{R}$$ e o funcional ação é definido como
+\begin{equation}
+S[\mathbf{q}]=\int\limits_{t_1}^{t_2}L(q_i,\dot{q}_i,t)dt
+\end{equation}
+a integral temporal da lagrangiana de um determinado sistema físico descrito pelo sistema de coordenadas generalizado \begin{align*}
+\begin{cases}
+\mathbf{q}\left(\mathbf{x}\right)=q_i\left(x_i\right)\hat{\mathbf{q}}_i\\
+\mathbf{x}(\mathbf{q})=x_i\left(q_i\right)\hat{\mathbf{e}}_i
+\end{cases}
+\end{align*}
+a ação possui grandeza de energia tempo (Js).
+Note que se a Lagrangiana mapeia o estado físico do sistema, ela é invariante à transformações de coordenadas, pois as leis físicas são invariantes à escolha do sistema de coordenadas, desde que esse seja galileano, como discutiremos adiante.
+
+O princípio de Hamilton, ou da ação mínima, diz que a trajetória real de uma partícula é aquela que minimiza a ação, a variação da ação é um mínimo
+$$\delta S=0$$
+a derivada variacional da ação nos fornece a condição de extremo de $S$
+\begin{equation}
+\frac{\delta S}{\delta q_i}\equiv \left[\frac{\partial L}{\partial \mathbf{q}}-\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\right]\hat{\mathbf{q}}_i=0
+\end{equation}
+que é exatamente a equação de Lagrange-Euler
+\begin{displaymath}
+\delta S\equiv \int\limits_{t_1}^{t_2}\left(\frac{\partial L}{\partial \mathbf{q}}-\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\right)\delta \mathbf{q}dt=0
+\end{displaymath}
+e a relação entre as acelerações, velocidades e coordenadas é dada pela relação encontrada, dela derivam-se relações fundamentais que descrevem aspectos elementares intrínsecos do sistema.
+Para um sistema mecânico podemos escrever a lagrangiana na forma 
+\begin{equation}
+\label{eq3}
+L=\frac{1}{2}m\dot{\mathbf{q}}^2-U(\mathbf{q})
+\end{equation}
+\subsection{Energia}
+Durante a evolução temporal do estado físico de um sistema mecânico as posições e velocidades generalizadas do sistema apresentam dependência temporal e variam como alguma função do tempo
+\begin{align*}
+q_i&=q_i(t)\\
+\dot{q}_i&=\dot{q}_i(t)
+\end{align*}
+no entanto, caso a hipersuperfície\footnote{Uma função implícita que define uma hipersuperfície como funções das coordenadas e velocidades.}
+\begin{displaymath}
+f(q_i,\dot{q}_i)=C
+\end{displaymath}
+esteja definida e satisfaça a condição
+$$\frac{df}{dt}=0$$
+verificamos a existência de alguma variável ignorável, alguma grandeza é conservada. As hipersuperfícies $f$ são chamadas de \textbf{primeiras integrais}, \textbf{integrais de movimento} ou \textbf{cargas conservadas}.
+\bigbreak
+As integrais de movimento surgem por causa da homogeneidade ou isotropia de alguma quantidade do sistema. Para uma transformação infinitesimal do tipo
+\begin{align}
+\label{eqtransforma}
+\begin{cases}
+t&\to~t'=t+\varepsilon\chi\left(\mathbf{q},t\right)\\
+\mathbf{q}&\to~\mathbf{q}'(t)=\mathbf{q}(t)+\varepsilon\bm{\varPsi}\left(\mathbf{q},t\right)
+\end{cases}
+\end{align}
+verificamos como a ação varia devido às transformações temporais e espaciais aplicadas
+\begin{displaymath}
+\Delta S=\int\limits_{t'_1}^{t'_2}L\left(\mathbf{q}',\frac{d\mathbf{q}'}{dt'},t'\right)dt'-\int\limits_{t_1}^{t_2}L\left(\mathbf{q},\dot{\mathbf{q}},t\right)dt
+\end{displaymath}
+o teorema de Noether afirma que se a ação é invariante à uma transformação alguma grandeza se conserva no sistema \cite{lemos2007mecanica}, ou seja, se $\Delta S=0$ a lagrangiana permanece inalterada com as transformações e portanto essas grandezas são constantes no sistema, a invariância da ação sob essas transformações sugere a existência de simetria nessas variáveis. A condição de Noether
+\begin{equation}
+\varPsi_i\frac{\partial L}{\partial \mathbf{q}}+\left(\dot{\bm{\varPsi}}-\dot{\mathbf{q}}_i\dot{\chi}\right)\frac{\partial L}{\partial \dot{\mathbf{q}}}+L\dot{\chi}=-\frac{\partial L}{\partial t}\chi
+\end{equation}
+é a condição suficiente e necessária para que a ação seja invariante à essas transformações.
+
+Se uma lagrangiana não apresenta dependência temporal explicita encontramos a primeira integral ao multiplicar as equações de Lagrange-Euler pela velocidade generalizada
+\begin{equation}
+\label{eq5}
+\frac{\partial L}{\partial \mathbf{q}}\dot{\mathbf{q}}-\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\dot{\mathbf{q}}=0
+\end{equation}
+verificando que
+\begin{displaymath}
+\frac{dL}{dt}=\frac{\partial L}{\partial \mathbf{q}}\dot{\mathbf{q}}+\frac{\partial L}{\partial \dot{\mathbf{q}}}\ddot{\mathbf{q}}
+\end{displaymath}
+permite reescrever a equação \ref{eq5} como
+\begin{align}
+\frac{dL}{dt}-\frac{\partial L}{\partial \dot{\mathbf{q}}}\ddot{\mathbf{q}}-\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\dot{\mathbf{q}}&=0\label{eq6}\\
+\frac{d}{dt}\left(L-\frac{\partial L}{\partial \dot{\mathbf{q}}}\dot{\mathbf{q}}\right)&=0\nonumber
+\end{align}
+já sabíamos que a lagrangiana não possuía dependência explícita com o tempo, portanto a primeira integral é obtida ao integrar \ref{eq6}
+\begin{align}
+\int \frac{d}{dt}\left(L-\frac{\partial L}{\partial \dot{\mathbf{q}}}\dot{\mathbf{q}}\right)dt&=L-\frac{\partial L}{\partial \dot{\mathbf{q}}}\dot{\mathbf{q}}+E=0\\
+E&=\frac{\partial L}{\partial \dot{\mathbf{q}}}\dot{\mathbf{q}}-L\nonumber
+\label{eq7}
+\end{align}
+e a \ref{eq5} pode ser reescrita em termos da constante $E$ encontrada
+\begin{align}
+\bm{\varPsi}\frac{\partial L}{\partial \mathbf{q}}+\dot{\bm{\varPsi}}\frac{\partial L}{\partial \dot{\mathbf{q}}}+\dot{\chi}\left(L-\frac{\partial L}{\partial \dot{\mathbf{q}}}\dot{\mathbf{q}}\right)+\chi\frac{\partial L}{\partial t}&=\bm{\varPsi}\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)+\dot{\bm{\varPsi}}\frac{\partial L}{\partial \dot{\mathbf{q}}}-\dot{\chi}E-\chi\frac{dE}{dt}\\
+\dot{\chi}E+\chi\frac{dE}{dt}&=\frac{d}{dt}\left(\bm{\varPsi}\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\nonumber\\
+\frac{d}{dt}\left(\chi E-\bm{\varPsi}\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)&=0
+\end{align}
+que é a condição para invariância da ação às transformações $t'$ e $q'$.
+
+A conservação energia em um sistema mecânico fechado resulta da homogeneidade temporal, ou seja, resulta da invariância da ação sob uma deslocamento temporal. Se considerarmos uma transformação arbitrária $$t'=t+1$$ a condição de Noether nos leva a
+\begin{align*}
+\frac{dE}{dt}&=0
+\end{align*}
+que é um resultado bem conhecido. Anteriormente chegamos ao mesmo resultado com a segunda forma das equações de Lagrange-Euler \ref{eq6}, para uma lagrangiana definida como \ref{eq3} essa expressão torna-se
+\begin{align*}
+\frac{d}{dt}\left(\frac{1}{2}m\dot{\mathbf{q}}^2+U(\mathbf{q})\right)&=0
+\end{align*}
+que indica que a conservação da energia total num sistema fechado. 
+
+\section{Determinação da Energia Potencial}
+É comum nos deparamos com o problema de determinação da energia potencial de um sistema. A partir da primeira integral \ref{eq6} verificamos que
+\begin{align*}
+E&=\frac{\partial L}{\partial \dot{q}_i}\dot{q}_i-L=2T-T+U=T+U
+\end{align*}
+tendo em mãos alguns valores podemos realizar uma análise quantitativa acerca da natureza do potencial associado ao movimento de uma partícula. Primeiro consideraremos o caso onde a energia potencial é conhecida e bem definida e depois o caso onde a energia potencial é desconhecida, porém, teremos o valor da energia do sistema e as trajetórias bem definidas.
+\subsection{Integrais das Equações de Movimento, Regiões Permitidas e Não Permitidas}
+Se um dado sistema mecânico definido no sistema de coordenadas cartesiano possui lagrangiana
+\begin{align*}
+L&=\frac{1}{2}m\dot{\mathbf{x}}^2-U(\mathbf{x})
+\end{align*}
+se utilizarmos um potencial que depende apenas da componente $z$, a primeira integral associada à essa lagrangiana é a energia total do sistema
+\begin{align}
+E&=\frac{1}{2}m\dot{\mathbf{x}}^2+U(z)
+\end{align}
+$\left(x,y\right)$ são coordenadas cíclicas\footnote{O espaço cartesiano é homogêneo e isotrópico, a ação é invariante à transformações arbitrárias dessas coordenadas.} e se definirmos que esse potencial arbitrário depende apenas da coordenada $z$, restringimos o movimento dessa partícula para mover-se apenas na direção $\hat{\mathbf{e}}_3$ a energia associada a esse sistema com essas condições reduz-se a
+\begin{align*}
+E&=\frac{1}{2}m\dot{z}^2+U(z)
+\end{align*}
+que pode ser reescrito isolando $\dot{z}$
+\begin{align}\label{eq11}
+\frac{dz}{dt}&=\sqrt{\frac{2}{m}\left(E-U(z)\right)}
+\end{align}
+a expressão acima é uma equação diferencial separável que pode ser integrada após uma separação de variáveis a fim de obter a equação integral
+\begin{align}\label{eq12}
+t+C=\sqrt{\frac{m}{2}}\int\frac{dz}{\sqrt{E-U(z)}}
+\end{align}
+a \ref{eq12} pode ser integrada definindo-se certas condições iniciais e de contorno e verifica-se, analisando o integrando, que o movimento só é possível em locais onde a energia potencial é menor que a energia total do sistema, devemos nos atentar ao fato da energia total ser sempre positiva.
+
+O movimento é possível em regiões onde $$E>U(z)$$ elas são denominadas \textbf{regiões permitidas}, como a quantidade de energia associada é finita existem pontos onde a energia total e potencial são iguais
+\begin{align*}
+E&=U(z)
+\end{align*}
+esses pontos limitantes são chamados \textbf{pontos de retorno} para o nosso potencial unidimensional definido. Em alguns casos a energia sempre é maior que a energia potencial $$U<E$$, aqui o movimento será ilimitado por não haver pontos de retorno, da mesma forma esse movimento "infinito" ocorrerá caso a região permitida seja limitada apenas por um lado $$U(z_3)=E$$ implicando que $$U(z)\leq E,~~~\forall~z\leq z_3$$.
+
+Sejam $z_1$ e $z_2$ dois pontos de retorno
+\begin{displaymath}
+U(z_1)=E=U(z_2)
+\end{displaymath}
+eles são limitantes da região permitida e a partícula sujeita ao potencial $U$ estará restrita a movimentar-se apenas nessa região, esse movimento finito possui caráter oscilatório, a partícula move-se de um ponto $z_1$ até $z_2$ e retorna para $z_1$, o período de oscilação $\tau$ associado à esse movimento é dado por
+\begin{align}\label{eq13}
+\tau\left(E\right)&=2\sqrt{\frac{1}{2}m}\int\limits_{z_0}^{z_1}\frac{dz}{\sqrt{E-U(z)}}
+\end{align}
+isto é, o tempo que a partícula leva partindo de $z_1$ para chegar em $z_2$.
+\subsection{Determinação da Energia Potencial do Período de Oscilação}
+A energia potencial associada à interação de um campo conservativo com uma partícula oscilatória pode ser determinada a partir do período $\tau$ de oscilação da mesma, esse é um caso onde têm-se conhecimento da energia total associada à essa partícula e o período de oscilação da mesma (o tempo que a partícula leva para chegar de um ponto de retorno até o outro).
+
+Se considerarmos uma região permitida onde $U$ possuí apenas um ponto extremo de mínimo na origem do sistema (origem é o ponto de equilíbrio do sistema), convencionamos que nesse extremo $U(z_0)$ a energia potencial é arbitrariamente nula
+\begin{figure}[h!]
+	\centering
+	\label{fig2}
+	\includegraphics[scale=.5]{potential}
+	\caption{Potencial definido para uma partícula com dois graus de liberdade.}
+\end{figure}
+\begin{figure}[h!]
+	\centering
+	\label{fig3}
+	\includegraphics[scale=.5]{potentialplane}
+	\caption{Potencial da figura 2 com a condição de que a partícula está restrita à mover-se apenas na direção z.}
+\end{figure}
+reescrevemos os pontos de retorno como funções de $U$ pois $$z_1=z(E=U)=z_2$$ notando que cada valor de $U$ associa $z$ a dois pontos no espaço\footnote{Esse resultado é consistente e nos faz pensar num potencial que só depende da distância $z$ da partícula até a origem de acordo com nossa definição de $U$.} reescrevemos a integral da \ref{eq13} considerando as substituições
+\begin{align*}
+dz&\to \left(\frac{dz}{dU}\right)dU
+\end{align*}
+integramos a \ref{eq13} a partir de um dos pontos de retorno até o outro e 
+\begin{align}\label{eq14}
+\tau&=\sqrt{2m}\left[\int\limits_{z_1}^{z_0}\frac{dz}{\sqrt{E-U}}+\int\limits_{z_0}^{z_2}\frac{dz}{\sqrt{E-U}}\right]=\sqrt{2m}\left[\int\limits_{0}^{E}\left(\frac{dz_2}{dU}-\frac{dz_1}{dU}\right)\frac{dU}{\sqrt{E-U}}\right]
+\end{align}
+os limites de integração puderam ser redefinidos por causa dos valores que atribuídos à energia potencial nos 3 pontos $z_0,z_1,z_2$.
+Multiplicando o período pelo fator $\left(\xi-E\right)^{-\frac{1}{2}}$ e integramos em relação a $E$ com limites variando entre $0$ e um parâmetro arbitrário $\xi$
+\begin{align*}
+\int\limits_{0}^{\xi}\frac{\tau dE}{\sqrt{\xi-E}}
+\end{align*}
+juntando a expressão anterior com os resultados encontrados em \ref{eq14}, obtemos uma integral dupla 
+\begin{align}
+\int\limits_{0}^{\xi}\frac{\tau dE}{\sqrt{\xi-E}}&=\sqrt{2m}\int\limits_{0}^{\xi}\int\limits_{0}^{E}\left(\frac{dz_2}{dU}-\frac{dz_1}{dU}\right)\frac{dUdE}{\sqrt{\left(\xi-E\right)\left(E-U\right)}}\label{eq15}
+\end{align}
+a partir do integrando podemos definir a região de integração verificando que
+\begin{displaymath}
+\begin{cases}
+E<\xi\\
+E>U
+\end{cases}
+\end{displaymath}
+logo
+\begin{align*}
+U&<E<\xi
+\end{align*}
+descreve a região de integração
+\pagebreak
+\begin{figure}[h!]
+	\centering
+	\label{fig4}
+	\includegraphics[scale=.5]{regionEU}
+	\caption{Região permitida é limitada pela reta $E=U$.}
+\end{figure}
+\begin{flushleft}
+reescrevemos a integral como
+\end{flushleft}
+\begin{align}
+\sqrt{2m}\int\limits_{0}^{\xi}\int\limits_{U}^{\xi}\left(\frac{dz_2}{dU}-\frac{dz_1}{dU}\right)\frac{dUdE}{\sqrt{\left(\xi-E\right)\left(E-U\right)}}
+\end{align}
+essa região de integração é uma superfície simplesmente conexa, permitindo alteração na ordem de integração
+\begin{align*}
+\sqrt{2m}\int\limits_{0}^{\xi}\int\limits_{U}^{\xi}\left(\frac{dz_2}{dU}-\frac{dz_1}{dU}\right)\frac{dUdE}{\sqrt{\left(\xi-E\right)\left(E-U\right)}}&=\sqrt{2m}\int\limits_{0}^{\xi}\left(\frac{dz_2}{dU}-\frac{dz_1}{dU}\right)dU\int\limits_{U}^{\xi}\frac{dE}{\sqrt{\left(\xi-E\right)\left(E-U\right)}}
+\end{align*}
+para calcular a integral em relação a $E$
+\begin{align*}
+\int\limits_{U}^{\xi}\frac{dE}{\sqrt{\left(\xi-E\right)\left(E-U\right)}}
+\end{align*}
+basta fazer a substituição
+\begin{align*}
+E&=U\cos^2\varphi+\xi\sen^2\varphi\\
+dE&=-2U\cos\varphi\sen\varphi d\varphi+2\xi\sen\varphi\cos\varphi d\varphi=\left(\xi-U\right)\sen 2\varphi d\varphi
+\end{align*}
+nos levando a
+\begin{align}
+\int\limits_{\varphi_0}^{\varphi'}\frac{\left(\xi-U\right)\sen 2\varphi d\varphi}{\sqrt{\left(\xi-U\cos^2\varphi-\xi\sen^2\varphi\right)\left(U\cos^2\varphi+\xi\sen^2\varphi-U\right)}}&=\int\limits_{\varphi_0}^{\varphi'}\frac{\left(\xi-U\right)\sen 2\varphi d\varphi}{\sqrt{\left(\xi-U\right)^2\cos^2\varphi\sen^2\varphi}}\\
+=\int\limits_{\varphi_0}^{\varphi'}\frac{2\left(\xi-U\right)\sen 2\varphi d\varphi}{\left(\xi-U\right)\sen 2\varphi}&=\int\limits_{\varphi_0}^{\varphi'}2d\varphi\nonumber
+\end{align}
+verificamos os novos limites de integração a saber que 
+\begin{align*}
+E(\varphi_0)&=U\\
+E\left(\varphi'\right)&=\xi
+\end{align*}
+define-se os novos limites como $$0<\varphi\leq \frac{\pi}{2}$$
+\begin{align}
+\int\limits_{U}^{\xi}\frac{dE}{\sqrt{\left(\xi-E\right)\left(E-U\right)}}&=\int\limits_{0}^{\frac{\pi}{2}}2d\varphi=\pi
+\end{align}
+
+A outra integral pode ser avaliada pelo Teorema Fundamental do cálculo\footnote{Teorema de Gauss em uma dimensão.}
+\begin{align*}
+\int\limits_{0}^{\xi}\left(\frac{dz_2}{dU}-\frac{dz_1}{dU}\right)dU&=z_2\left(\xi\right)-z_1\left(\xi\right)
+\end{align*}
+e finalmente, a \ref{eq15} pode ser expressada em termos dos valores elementares encontrados
+\begin{align}
+\int\limits_{0}^{\xi}\frac{\tau dE}{\sqrt{\xi-E}}&=\pi\sqrt{2m}\left(z_2\left(\xi\right)-z_1\left(\xi\right)\right)
+\end{align}
+e com $\xi\to U$ chegamos ao resultado esperado
+\begin{align}
+\label{eq20}
+z_2\left(U\right)-z_1\left(U\right)&=\frac{1}{\pi\sqrt{2m}}\int\limits_{0}^{U}\frac{\tau\left(E\right)dE}{\sqrt{U-E}}
+\end{align}
+esse resultado determina $z_2\left(U\right)-z_1\left(U\right)$ a partir da integral definida de uma função conhecida $\tau$, note que $z_1$ e $z_2$ são indeterminadas e uma infinidade de soluções satisfazem $U$, além disso, esse resultado indica a dependência que o período possui com a energia e ainda mostra que a diferença entre valores de $z$ correspondentes a um determinado $U$ é igual para qualquer curva.
+
+Se impormos uma condição de simetria a $U$ em torno do ponto de equilíbrio $$z_2\left(U\right)=-z_1\left(U\right)\equiv z\left(U\right)$$ a indeterminação da solução da equação integral é removida e reduzimos a expressão \ref{eq20} à
+\begin{align}
+\label{eq228}
+z\left(U\right)&=\frac{1}{2\pi\sqrt{2m}}\int\limits_{0}^{U}\frac{\tau\left(E\right)dE}{\sqrt{U-E}}
+\end{align}
+\section{Vínculos}
+Foi colocado na seção \ref{sec1} que o grau de liberdade de um sistema mecânico é a quantidade necessária de parâmetros que precisamos para descrever unicamente o sistema. A partícula poderá se mover livremente por todo espaço $N$ dimensional mas é possível impor algumas condições ao movimento dessa partícula. A partícula terá sua trajetória comprometida e será obrigada a realizar um certo movimento, denominamos essa condição de \textbf{restrição} e ela está relacionada a um \textbf{vínculo} imposto nas equações de Lagrange-Euler que gerarão a equação de movimento do sistema levando em conta as restrições.
+
+\subsection{Espaço de Configurações}
+De acordo com \cite{arnold} um espaço galileano $\mathfrak{A}$ munido do sistema de coordenadas $\varPhi:\mathfrak{A}\to  \mathbb{R}\times \mathbb{R}^N$ que preserva a estrutura galileana de $\mathfrak{A}$, possui movimento $\varPhi$ definido como um mapeamento diferenciável $\mathbf{x}:\mathcal{I}\to \mathbb{R}^N$ cuja imagem é denominada trajetória.
+
+Se adicionarmos à $\mathcal{A}$ um sistema mecânico com n partículas, ele poderá ser descrito por $n$ mapeamentos referentes à cada partícula do sistema
+\begin{align*}
+\mathbf{x}=\left\{\mathbf{q}_i\right\}_{i=1}^{n}
+\end{align*} 
+o conjunto com todos os movimentos possíveis do sistema pode ser descrito pelo conjunto
+\begin{align*}
+\mathcal{C}=\underbrace{\mathbb{R}^N\times\mathbb{R}^N\times\mathbb{R}^N\times\cdots\times\mathbb{R}^N}_{n \text{vezes}}
+\end{align*}
+esse produto direto é denominado \textbf{espaço de configurações}. O movimento
+\begin{align*}
+\mathbf{x}:\mathcal{I}\mapsto \mathcal{C}
+\end{align*}
+é o mapeamento de um determinado intervalo de tempo ao espaço de configurações, determinando a evolução do sistema durante esse intervalo, que será única ao impormos certas condições iniciais e de contorno. Para visualização do espaço de configurações podemos imaginar um conjunto constituído por um "emaranhado de trajetórias"  possíveis ao sistema durante algum determinado intervalo de tempo, ou melhor dizendo, a união de todas infinitas trajetórias possíveis, que , apenas uma dessas trajetórias definirá o movimento em um dado instante. A dimensão do espaço de configurações é denominado grau de liberdade do sistema
+\begin{align*}
+\dim \mathcal{C}=Nn
+\end{align*}
+\begin{figure}[h!]
+	\centering
+	\label{figconfig}
+	\includegraphics[scale=.5]{configsphe}
+	\caption{Espaço de configurações de um pêndulo simples definido no espaço cartesiano galileano é uma semiesfera.}
+\end{figure}
+o espaço de configurações possui estrutura de uma variedade diferenciável\footnote{O espaço de configurações é uma coleção contável de conjuntos difeomorfos do espaço euclideano.}.
+
+\subsection{Vínculos Holonômicos}
+É comum encontrar sistemas com condições auxiliares impostas como o pêndulo esférico. Se considerarmos uma partícula livre e limitarmos seu movimento à distância constante $\ell$ de um ponto fixo, estamos restringindo seu movimento à uma esfera de raio $\ell$. O ponto de equilíbrio desse pêndulo é o ponto de mínima energia potencial (poço de energia) e considerando que esse sistema possui uma quantidade de energia limitada associada e simetria de $U$ em torno do ponto de equilíbrio a \ref{eq228} define a altura máxima do pêndulo, com coordenadas curvilíneas esféricas descrevemos o ângulo $\psi$ com auxílio do ângulo $\theta$ do sistema de coordenadas para obter
+\begin{align*}
+\ell-z\left(U\right)&=\ell\cos\left(\pi-\psi\right)
+\end{align*}
+nos levando à
+$$\max \psi=\left\{-\arccos\left(\frac{z\left(U\right)-\ell}{\ell}\right),\arccos\left(\frac{z\left(U\right)-\ell}{\ell}\right)\right\}$$
+O espaço de configurações para $z\left(U\right)=\ell$ é o espaço de configurações da figura 4.
+
+O pêndulo plano é o pêndulo esférico restrito a mover-se apenas sobre um plano, com a mesma condição de que a distância do ponto de fixação é constante $\ell$
+\begin{figure}[h!]
+	\centering
+	\includegraphics[scale=.4]{pendulum}
+	\caption{Pêndulo plano está sempre a uma distância $\ell$ do ponto de fixação.}
+	\label{figpendulum}
+\end{figure}
+isso equivale a escolhermos uma curva suave $\gamma$ no espaço de configurações $\mathcal{C}$ como a única trajetória possível pelo pêndulo. A distância fixa ocorre por quê a haste provoca no pêndulo uma força muito intensa que o obriga a ficar exatamente sobre $\gamma$. Podemos pensar nessa situação como a presença um campo de forças definido na vizinhança de $\gamma$ que força o pêndulo a seguir sua trajetória próxima à essa curva, esse é o vínculo definido sobre o pêndulo plano.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[scale=.5]{submanis}
+	\caption{A curva amarela é o espaço de configuração do pêndulo plano}
+\end{figure}
+
+Sempre que definirmos uma curva $\gamma$ e um campo de forças nas suas proximidades dizemos que o sistema está sujeito à uma restrição proveniente de um vínculo. Os vínculos podem ser holonômicos, que não dependem das velocidades, e não holonômicos. Introduzindo um sistema de coordenadas curvilíneo \begin{align*}
+\mathbf{x}&=q_i\hat{\mathbf{q}}_i\\
+\hat{\mathbf{q}}_i\cdot\hat{\mathbf{q}}_j&=\delta_{ij}
+\end{align*}
+com $q_1$ direcionada ao longo de $\gamma$ e $q_2$ perpendicular à $\gamma$, definimos a energia potencial $U$ como
+\begin{align}
+U_{N}&=Nq_2^2+U_0\left(q_1,q_2\right)
+\end{align}
+denotamos o movimento da coordenada paralela a $\gamma$ por $q_1=\varphi\left(t,N\right)$ e considerando algumas condições o movimento da partícula na presença do campo $U_N$ para que $\varphi$ seja de fato o movimento restrito, existe um teorema que diz que
+\begin{align}
+\lim_{N\to\infty}\varphi\left(t,N\right)&=\Psi\left(t\right)
+\end{align}
+e $\psi$ satisfaz as equações de Lagrange
+\begin{align*}
+\frac{d}{dt}\left(\frac{\partial L_{*}}{\partial \dot{q}_1}\right)-\frac{\partial L_{*}}{\partial q_1}=0
+\end{align*}
+com a lagrangiana $L_{*}=\left. T\right|_{q_2=\dot{q}_2=0}-\left. U_0\right|_{q_2=0}$
+de forma que
+\begin{align*}
+\lim_{N\to\infty}\sum_{i=1}^{2}\left[\frac{\partial L_{*}}{\partial q_i}-\frac{d}{dt}\left(\frac{\partial L_{*}}{\partial \dot{q}_i}\right)\right]&=\frac{\partial L_{*}}{\partial \Psi}-\frac{d}{dt}\left(\frac{\partial L_{*}}{\partial \dot{\Psi}}\right)
+\end{align*}
+e pela equivalência $q_1=\Psi$ verifica-se
+\begin{align*}
+\frac{\partial L_{*}}{\partial q_1}-\frac{d}{dt}\left(\frac{\partial L_{*}}{\partial \dot{q}_1}\right)=0
+\end{align*}
+
+De forma análoga, se $\gamma$ é uma subvariedade no espaço de configurações $\mathcal{C}$ com $\dim \mathcal{C}=3n$\footnote{Estamos considerando um espaço galileano quadridimensional: $\mathbb{R}^3$}, substituímos $q_1,q_2$ por um conjunto de coordenadas análogas às consideradas no plano $\mathbf{q}_1,\mathbf{q}_2$ e considera-se um potencial na forma
+\begin{align*}
+U=N\mathbf{q}_2^2+U_0\left(\mathbf{q}_1,\mathbf{q}_2\right)
+\end{align*}
+portanto, em um espaço de configurações 3n-dimensional com pontos $\left\{\mathbf{r}_i\right\}_{i=1}^{n}$ associados às massas $m_i$ de um determinado sistema mecânico, definimos um conjunto de coordenadas $\mathbf{q}=\left(q_1,\cdots,q_m\right)$ ao longo da curva $\gamma:\mathbf{r}_i=\mathbf{r}_i\left(\mathbf{q}\right)$ e as equações de movimento são obtidaas a partir das equações de Lagrange-Euler
+\begin{align*}
+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)-\frac{\partial L}{\partial \mathbf{q}}=0
+\end{align*}
+esse sistema com vínculo possui grau de liberdade $3n-m$, trata-se de um "subespaço de configuração", pelo fato de $\gamma$ ser uma sub-variedade $\gamma$ também é um espaço de configurações chamado \textbf{espaço de configurações do sistema com restrição} e é definido por $k=3n-m$ equações independentes $\left\{f\left(\mathbf{r}\right)=0\right\}_{i=1}^{k}$
+
+\section{Movimento em um Referencial Não Inercial}
+\subsection{Dinâmica de Rotação}
+Estamos interessados em estudar o movimento de uma partícula que realiza movimento circular em torno de algum eixo de rotação.  Consideramos uma rotação infinitesimal
+\begin{align*}
+\delta\bm{\phi}
+\end{align*}
+\begin{figure}[h!]
+	\label{fig2.1}
+	\centering
+	\includegraphics[scale=.5]{difrotat}
+	\caption{Rotação infinitesimal de uma partícula é comutativa e associativa, esse resultado é válido apenas para rotações infinitesimais.}
+\end{figure}
+esse vetor possui direção normal ao plano da rotação, além disso
+\begin{align*}
+\delta\bm{r}&=\phi r\sen\alpha \hat{\mathbf{n}}
+\end{align*}
+onde $\hat{\mathbf{n}}$ é o vetor normal ao plano que contém $\mathbf{r}$ e $\delta\bm{\phi}$
+\begin{align}
+\label{rotainf}
+\delta \mathbf{r}&=\delta \bm{\phi}\times \mathbf{r}
+\end{align}
+tomando $\delta\to d$ e comparando o resultado com uma variação infinitesimal do tempo obtém-se
+\begin{align}
+\label{eq2.1}
+\frac{d\mathbf{r}}{dt}&=\frac{d\bm{\phi}}{dt}\times \mathbf{r}
+\end{align}
+ou de forma equivalente
+\begin{align*}
+\dot{\mathbf{r}}&=\dot{\bm{\phi}}\times \mathbf{r}
+\end{align*}
+que é a velocidade de uma partícula girando com velocidade angular $\dot{\bm{\phi}}$
+\begin{figure}[h!]
+	\centering
+	\includegraphics[scale=.5]{rotat}
+	\caption{Partícula com velocidade angular $\dot{\phi}$ gira em torno do eixo $x^3$.}
+\end{figure}
+\pagebreak
+\subsection{Lagrangiana em Referenciais Inerciais}
+Suponha que $\mathcal{S}$ seja um referencial inercial fixo e que exista outro referencial $\mathcal{S}'$ que desloca-se em relação à $\mathcal{S}$ com velocidade constante $\mathbf{V}$, esses referenciais são inerciais e apresentam homogeneidade e isotropia espacial, aqui o tempo $t$ é absoluto e o mesmo instante $t$ medido em $\mathcal{S}$ é medido em $\mathcal{S}'$. Um  ponto $\mathbf{r}'$ de $\mathcal{S}'$ pode ser representado nos dois referenciais, trata-se de uma transformação no espaço galileano $\mathfrak{A}$ que preserva a estrutura galileana 
+\begin{equation}
+\mathcal{G}\left(\mathbf{r},t\right)=\left(t',\mathbf{r}'\right)
+\label{eq421}
+\end{equation}
+consiste em uma transformação espacial na forma $\mathbf{r}\to\mathbf{r}'$ e uma temporal $t\to t'$ análoga às definidas em \ref{eqtransforma}. A imagem de $\mathcal{G}$, definida em \ref{eq421}
+\begin{align}
+\mathbf{r}'&=\mathbf{r}-\mathbf{V}t\\
+t'&=t\nonumber
+\label{eqeq}
+\end{align}
+essa transformação é denominada \textbf{transformação de Galileu}.
+
+A Lagrangiana de uma partícula livre no referencial $\mathcal{S}$ é proporcional ao quadrado da norma da velocidade e portanto podemos escrevê-la como
+\begin{align}
+L_0&=\frac{1}{2}m\dot{\mathbf{r}}^{2}
+\end{align}
+e pelo princípio de Hamilton, em $\mathcal{S}$
+\begin{align*}
+\frac{d}{dt}\left(\frac{\partial L_0}{\partial\dot{\mathbf{r}}}\right)&=\mathbf{0}
+\end{align*}
+é a equação de movimento da partícula livre contida no referencial $\mathcal{S}$ em relação ao referencial $\mathcal{S}$.
+
+Agora consideramos uma outra partícula em $\mathcal{S}'$. A lagrangiana dessa partícula com respeito a $\mathcal{S}'$ é
+\begin{align}
+L'&=\frac{1}{2}m\left(\dot{\mathbf{r}}-\mathbf{V}\right)^2
+\end{align}
+podemos encontrar as equações de movimento dessa partícula em relação a qualquer um dos referenciais
+\begin{align*}
+\frac{d}{dt}\left(\frac{\partial L'}{\partial \dot{\mathbf{r}}'}\right)&=\frac{d}{dt}\left[m\left(\dot{\mathbf{r}}-\mathbf{V}\right)\right]=\mathbf{0}\\
+\frac{d}{dt}\left(\frac{\partial L'}{\partial \dot{\mathbf{r}}}\right)&=\frac{d}{dt}\left[m\left(\dot{\mathbf{r}}-\mathbf{V}\right)\right]=\mathbf{0}
+\end{align*}
+ou seja, em um referencial inercial, uma partícula livre em $\mathcal{S}'$ possui mesma dinâmica que outra partícula em $\mathcal{S}$.
+
+\subsection{Lagrangiana em Referenciais Não-Inerciais}
+Até aqui consideramos o caso de referenciais inerciais e vimos que a lagrangiana e as equações de movimento são invariantes à transformação de Galileu, o que nos levou a uma equivalência da equação de movimento em qualquer referencial,
+\begin{align*}
+\frac{d}{dt}\left(\frac{\partial L'}{\partial \dot{\mathbf{r}}}\right)&=\frac{d}{dt}\left(\frac{\partial L'}{\partial \dot{\mathbf{r}}'}\right)
+\end{align*}
+existem casos, porém, onde a relação obtida não é mais válida. Um exemplo bem comum é um referencial $\mathcal{S}'$ que possui velocidade e aceleração relativas à $\mathcal{S}_0$\footnote{O subíndice 0 indica um referencial inercial.} 
+\begin{align*}
+\dot{\mathbf{V}}&=\mathbf{A}
+\end{align*}
+a transformação de Galileu mantém a forma \ref{eq421}
+\begin{align*}
+\mathbf{r}_0&=\mathbf{r}'+\mathbf{R}
+\end{align*}
+e portanto
+\begin{align}
+\dot{\mathbf{r}}_0&=\dot{\mathbf{r}}'+\dot{\mathbf{R}}
+\end{align}
+a lagrangiana de uma partícula no referencial $\mathcal{S}'$, sujeita à um potencial $U$, em relação à $\mathcal{S}_0$ é
+\begin{align*}
+L_0&=\frac{1}{2}m\dot{\mathbf{r}}_0^2-U
+\end{align*}
+e a equação do movimento realizado pela partícula observado a partir do referencial $\mathcal{S}_0$ é\footnote{Note que $\frac{\partial L_0}{\partial \mathbf{r}}=\frac{\partial L_0}{q_0^i}\hat{\mathbf{e}}^i$.}
+\begin{align}
+\label{eq29}
+\frac{d}{dt}\left(\frac{\partial L_0}{\partial \dot{\mathbf{r}}_0}\right)&=\bm{\nabla}L_0
+\end{align} 
+ou de forma equivalente
+\begin{align*}
+\dot{\mathbf{p}}_0&=-\bm{\nabla}_{_0}U
+\end{align*}
+no lado direito da expressão temos o gradiente em relação ao referencial $\mathcal{S}_0$.
+
+Agora no referencial $\mathcal{S}'$ a lagrangiana apresenta-se como
+\begin{align}
+L'&=\frac{1}{2}m\dot{\mathbf{r}}'^2-U\left(\mathbf{r}'\right)
+\end{align}
+e as respectivas equações de movimento são
+\begin{align}
+\frac{d}{dt}\left(\frac{\partial L'}{\partial \dot{\mathbf{r}}'}\right)&=\frac{\partial L'}{\partial \mathbf{r}'}\\
+\frac{d}{dt}\left[m\dot{\mathbf{r}}'\right]&=\bm{\nabla}_{1}L'\nonumber\\
+\frac{d}{dt}\left(\mathbf{p}_0-\mathbf{P}\right)&=-\bm{\nabla}_{1}U\nonumber
+\end{align}
+se a energia potencial só depende da distância e se o sistema de coordenadas adotado para descrever os dois referencias é o mesmo, então o gradiente da energia potencial é igual em ambos referenciais, como esperado, e podemos reescrever as equações de movimento para os dois referenciais como
+\begin{align}
+\dot{\mathbf{p}}_0-\dot{\mathbf{P}}&=\dot{\mathbf{p}}'
+\end{align}
+agora surge um novo termo, $\dot{\mathbf{P}}=\mathbf{F}_{in}$ que é denominado \textbf{Força de Inércia}, essa é uma pseudo força de campo e surge apenas em referências não inerciais. A força observada em $\mathcal{S}'$, $\dot{\mathbf{p}}'=\mathbf{F}'$ é denominada \textbf{Força Efetiva} e pode ser expressada em termos da \ref{eq29}, com $-\bm{\nabla}U=\mathbf{F}$
+\begin{align*}
+\mathbf{F}'&=\mathbf{F}-\mathbf{F}_{in}
+\end{align*}
+\subsection{Lagrangiana em Um Referencial Não-Inercial em Rotação}
+Considere dois referenciais: um inercial e outro não-inercial. As origens de ambos referenciais coincidem, porém, o referencial $\mathcal{S}'$ está livre para girar em  torno do eixo $z$ com velocidade angular constante $\dot{\bm{\phi}}$. Na transformação de Galileu consideramos uma rotação infinitesimal, analogamente à \ref{rotainf}
+\begin{align*}
+d\mathbf{R}&=d\bm{\phi}\times\mathbf{r}
+\end{align*}
+um deslocamento infinitesimal de um ponto contido em $\mathcal{S}'$ medido a partir de $\mathcal{S}_0$ pode ser descrito como
+\begin{align*}
+d\mathbf{r}_0&=d\mathbf{r}'+d\bm{\phi}\times\mathbf{r}_0
+\end{align*}
+a velocidade relativa ao referencial fixo é
+\begin{align*}
+\dot{\mathbf{r}}_0&=\dot{\mathbf{r}}'+\dot{\bm{\phi}}\times \mathbf{r}_0
+\end{align*}
+e finalmente escrevemos a lagrangiana como
+\begin{align}
+\label{eq441}
+L&=\frac{1}{2}m\dot{\mathbf{r}}_0^2-U=\frac{1}{2}m\left[\dot{\mathbf{r}}'^2+\dot{\mathbf{r}}'\cdot \left(\dot{\bm{\phi}}\times \mathbf{r}_0\right)+\left(\dot{\bm{\phi}}\times\mathbf{r}_0\right)^2\right]-U
+\end{align}
+essa expressão pode ser reduzida, assumindo que $\left(\dot{\bm{\phi}}\times\mathbf{r}_0\right)^2$ é a derivada total de uma outra função
+\begin{align*}
+\frac{d\mathcal{G}}{dt}&=\left(\dot{\bm{\phi}}\times \mathbf{r}_0\right)^2
+\end{align*}
+e
+\begin{align*}
+m\left(\dot{\bm{\phi}}\times\mathbf{r}_0\right)\cdot \dot{\mathbf{r}}'&=m\frac{d}{dt}\left[\left(\dot{\bm{\phi}}\times \mathbf{r}_0\right)\cdot \mathbf{r}'\right]-m\mathbf{r}'\cdot \frac{d}{dt}\left(\dot{\bm{\phi}}\times \mathbf{r}_0\right)=\frac{d\mathcal{H}}{dt}-m\mathbf{A}\cdot \mathbf{r}'
+\end{align*}
+a lagrangiana do sistema pode ser reescrita como
+\begin{align}
+\label{eq442}
+L&=\frac{1}{2}m\dot{\mathbf{r}}'^2-m\mathbf{A}\cdot \mathbf{r}'-U+\frac{d\mathcal{L}}{dt}
+\end{align}
+com $\mathcal{L}=\mathcal{G}+\mathcal{H}$, obtemos uma lagrangiana na forma
+\begin{align*}
+L&=L'+\frac{d\mathcal{L}}{dt}
+\end{align*}
+onde
+\begin{align*}
+L'&=\frac{1}{2}m\dot{\mathbf{r}}'^2-m\mathbf{A}\cdot \mathbf{r}'-U
+\end{align*}
+tomando essas considerações a variação da ação relativa a $L$
+\begin{align*}
+\delta S&=\delta \int\limits_{t_1}^{t_2}Ldt=\delta \int\limits_{t_1}^{t_2}\left(L'+\frac{d\mathcal{L}}{dt}\right)dt
+\end{align*}
+desenvolvendo a expressão do lado direito para obter
+\begin{align}
+\delta \int\limits_{t_1}^{t_2}L'dt+\delta\int\limits_{t_1}^{t_2}\frac{d\mathcal{L}}{dt}dt&=\delta S'+\delta\left(\mathcal{L}_1-\mathcal{L}_2\right)
+\end{align}
+pelo princípio da ação mínima
+\begin{align*}
+\delta \mathcal{L}_1&=0=\delta\mathcal{L}_2
+\end{align*}
+então
+\begin{align}
+\delta S&=\delta S'
+\end{align}
+portanto as lagrangianas $L$ e $L'$ são equivalentes e geram mesma equação de movimento. De fato, se duas lagrangianas são equivalentes existe uma função $\mathcal{L}$ tal que
+\begin{align*}
+L-L'&=\frac{d\mathcal{L}}{dt}
+\end{align*}
+então temos liberdade para ignorar as derivadas temporais que surgem em \ref{eq442} e a lagrangiana da partícula que encontra-se no referencial $\mathcal{S}'$ é
+\begin{align}
+L&=\frac{1}{2}m\dot{\mathbf{r}}'^2-m\mathbf{A}\cdot \mathbf{r}'-U
+\end{align}
+se a velocidade observada em $\mathcal{S}'$ é
+\begin{align*}
+\dot{\mathbf{r}}'=\dot{\mathbf{r}}_0+\dot{\bm{\phi}}\times \mathbf{r}_0
+\end{align*}
+e a lagrangiana assume a forma
+\begin{align}
+L&=\frac{1}{2}m\left\{\dot{\mathbf{r}}_0^2+\left[\left(\dot{\bm{\phi}}\times\mathbf{r}_0\right)\cdot \dot{\mathbf{r}}_0\right]+\left(\dot{\bm{\phi}}\times\mathbf{r}_0\right)^2-\mathbf{A}\cdot \mathbf{r}_0\right\}-U
+\end{align}
+que é a lagrangiana num referencial não inercial.
+
+Podemos encontrar as equações de movimento tomando a diferencial da lagrangiana
+\begin{align*}
+dL&=m\dot{\mathbf{r}}_0\cdot d\dot{\mathbf{r}}_0+m\left(\dot{\bm{\phi}}\times\mathbf{r}_0\right)\cdot d\dot{\mathbf{r}}_0+m\left(\dot{\bm{\phi}}\times d\mathbf{r}_0\right)\cdot \dot{\mathbf{r}}_0+m\left(\dot{\bm{\phi}}\times \mathbf{r}_0\right)\left(\dot{\bm{\phi}}\times d\mathbf{r}_0\right)-m\mathbf{A}\cdot d\mathbf{r}_0-\bm{\nabla}U\cdot d\mathbf{r}_0\\
+&=m\left[\dot{\mathbf{r}}_0+\dot{\bm{\phi}}\times \mathbf{r}_0\right]\cdot d\dot{\mathbf{r}}_0+m\left[\left(\dot{\bm{\phi}}\times \mathbf{r}_0\times \dot{\bm{\phi}}\right)+\left(\dot{\mathbf{r}}_0\times \dot{\bm{\phi}}\right)-\mathbf{A}-\bm{\nabla}\frac{U}{m}\right]\cdot d\mathbf{r}_0
+\end{align*}
+e em seguida obter as derivadas com relação à $\mathbf{r}_0$ e $\dot{\mathbf{r}}_0$ a partir da diferencial
+\begin{align*}
+\frac{\partial L}{\partial \mathbf{r}_0}&=m\left(\dot{\bm{\phi}}\times \mathbf{r}_0\times \dot{\bm{\phi}}\right)+m\left(\dot{\mathbf{r}}_0\times \dot{\bm{\phi}}\right)-m\mathbf{A}-\bm{\nabla}U\\
+\frac{\partial L}{\partial \dot{\mathbf{r}}_0}&=m\dot{\mathbf{r}}_0+m\dot{\bm{\phi}}\times \mathbf{r}_0
+\end{align*}
+as equações de movimento para esse sistema é
+\begin{align*}
+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{r}}_0}\right)&=\frac{\partial L}{\partial \mathbf{r}_0}\\
+m\ddot{\mathbf{r}_0}+m\ddot{\bm{\phi}}\times \mathbf{r}_0+m\dot{\bm{\phi}}\times \dot{\mathbf{r}}_0&=m\dot{\bm{\phi}}\times\left(\mathbf{r}_0\times \dot{\bm{\phi}}\right)+m\left(\dot{\mathbf{r}}_0\times \dot{\bm{\phi}}\right)-m\mathbf{A}-\bm{\nabla}U\\
+m\ddot{\mathbf{r}}_0&=m\dot{\bm{\phi}}\times\left(\mathbf{r}_0\times \dot{\bm{\phi}}\right)+2m\left(\dot{\mathbf{r}}_0\times \dot{\bm{\phi}}\right)+m\mathbf{r}_0\times\dot{\bm{\phi}}-m\ddot{\bm{\phi}}\times\mathbf{r}_0-m\mathbf{A}-\bm{\nabla}U
+\end{align*}
+
+Caso a rotação seja homogênea, as derivadas temporais de ordem superior a um se anulam e obtemos
+\begin{align*}
+\mathbf{F}&=m\dot{\bm{\phi}}\times\left(\mathbf{r}_0\times \dot{\bm{\phi}}\right)+2m\left(\dot{\mathbf{r}}_0\times \dot{\bm{\phi}}\right)-\bm{\nabla}U
+\end{align*}
+os termos que desapareceram resultavam da rotação não uniforme, enquanto os termos reminiscentes surgem em qualquer referencial que gira. A partir da segunda forma das equações de Lagrange-Euler podemos verificar a energia total relativa à esse referencial
+\begin{align}
+\label{enegsys}
+E&=\frac{\partial L}{\partial \dot{\mathbf{r}}}_0\dot{\mathbf{r}}_0-L=\left(m\dot{\mathbf{r}_0}+m\dot{\bm{\phi}}\times \mathbf{r}_0\right)\cdot \dot{\mathbf{r}}_0-L=\frac{1}{2}m\dot{\mathbf{r}}_0^2-\frac{1}{2}m\left(\dot{\bm{\phi}}\times \mathbf{r}_0\right)^2+U
+\end{align}
+o termo extra é denominado energia potencial centrífuga. Note que a energia não é igual nos dois sistemas, em \ref{enegsys} calculamos a energia a partir do referencial $\mathcal{S}'$, se o fizéssemos a partir do referencial $\mathcal{S}_0$ pela \ref{eq441} a energia observada no referencial-inercial é
+\begin{align*}
+E_0&=\frac{1}{2}m\dot{\mathbf{r}}_0^2+U
+\end{align*}
+para descrever a energia observada em $\mathcal{S}'$, basta verificar que 
+\begin{align*}
+E&=E_0-m\dot{\mathbf{r}}_0\cdot\left(\dot{\bm{\phi}}\times \mathbf{r}_0\right)\equiv E_0-\dot{\bm{\phi}}\cdot \mathbf{N}
+\end{align*}
+com $\mathbf{N}=\mathbf{r}_0\times m\dot{\mathbf{r}}_0$
+\pagebreak
+
+% ----------------------------------------------------------
+% Seção de explicações
+% ----------------------------------------------------------
+
+% ---
+% Finaliza a parte no bookmark do PDF, para que se inicie o bookmark na raiz
+% ---
+\bookmarksetup{startatroot}% 
+% ---
+
+% ---
+% Conclusão
+% ---
+\section*{Considerações finais}
+\addcontentsline{toc}{section}{Considerações finais}
+Apesar da mecânica Lagrangiana necessitar de um formalismo matemático mais apurado ele oferece um método geral para resoluções de problemas físicos.
+
+Verificamos quantitativamente que a presença de simetria nos problemas geram a conservação de alguma grandeza física. A homogeneidade temporal gera a conservação da energia que nos leva a implicações muito importantes que são frequentemente empregadas para resolução de algumas situações, como a determinação de energia potencial associada à uma partícula oscilatória sujeita a esse campo a partir do seu período de oscilação e da sua energia total $E$ associada. Apesar de ser um problema com solução indeterminada, tal indeterminação pode ser removida ao considerar a existência de simetria na energia potencial e algumas condições iniciais.
+
+Os movimentos condicionados à restrições também são problemas com frequente recorrência, porém, adicionar essas condições de restrição às equações de Newton é algo não trivial. Lançando mão da mecânica de Lagrange podemos impor ao sistema tais condições de maneira dinâmica através de uma análise puramente geométrica no espaço de configurações do sistema, reduzindo o número de coordenadas livres e simplificando consideravelmente a solução nos levando à soluções elementares que descrevem o sistema completamente.
+
+Partindo da premissa de que as leis físicas são invariantes ao referencial de escolha, analisamos um espaço de Galileu com um sistema de coordenadas intrínseco com transformação de Galileu definida. Para transformações afins que preservam a estrutura galileana (grupo galileano) percebemos a invariância das leis físicas através a invariância da lagrangiana que em qualquer referencial gera mesmas equações de movimento e até para referenciais não-inerciais, que são transformações do espaço galileano de movimento uniforme com aceleração não nula em relação ao referencial inercial, onde surgem termos extras na força observada possuímos uma certa equivalência entre as duas lagrangianas.
+
+Tais aspectos foram avaliados partindo do princípio de Hamilton, que é equivalente com os princípios da dinâmica newtoniana, porém com um tratamento mais formal e simplificado, desde que se tenha o conhecimento matemático necessário. 
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+% ---
+% Título e resumo em língua estrangeira
+% ---
+
+% \twocolumn[    		% INICIO DE ARTIGO EM DUAS COLUNAS
+
+% titulo em inglês
+\titulo{Topics in Classical Mechanics}
+\emptythanks
+\maketitle
+
+% resumo em português
+\renewcommand{\resumoname}{Abstract}
+\begin{resumoumacoluna}
+ \begin{otherlanguage*}{english}
+   The state of a mechanical system can be completely described by the set of co-ordinates and velocities of the particles contained in the system. There is a relation between the co-ordinates and velocities that can be found by the Hamilton's principle, it allowed the building of an advanced formalism for analysis of complex systems while maintaining the equivalence with Newtonian mechanics.
+   
+   With Hamilton's principle we can study quantitatively those systems without the need to use vectors, we use scalars (action) and this is an advantage over Newtonian mechanics, which use vectors to describe the system, this simplifies obtaining the solutions of the systems.
+   
+   \vspace{\onelineskip}
+ 
+   \noindent
+   \textbf{Key-words}: classical mechanics. non-inertial frames. determination of potential energy. holonomics constraints. calculus of variations.
+ \end{otherlanguage*}  
+\end{resumoumacoluna}
+
+% ]  				% FIM DE ARTIGO EM DUAS COLUNAS
+% ---
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliography{topicsref}
+
+\pagebreak
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Há diversas soluções prontas para glossário em LaTeX. 
+% Consulte o manual do abnTeX2 para obter sugestões.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+\begin{apendicesenv}
+
+% ----------------------------------------------------------
+\chapter{Prova - Condição de Noether}
+O teorema de Noether diz que se o funcional
+\begin{displaymath}
+J\left[\mathbf{y}\right]=\int\limits_{x_1}^{x_2}F\left(y,\frac{d\mathbf{y}}{dx},\cdots,\frac{d^n\mathbf{y}}{dx^n},x\right)dx
+\end{displaymath}
+é invariante às transformações
+\begin{displaymath}
+\begin{cases}
+\mathbf{y}(x)\to \mathbf{y}'(x)=y(x)+\Delta(x)\\
+x\to x'=x+\xi
+\end{cases}
+\end{displaymath}
+\begin{displaymath}
+\Delta J=\int\limits_{x_1}^{x_2}F\left(y,\frac{d\mathbf{y}}{dx},\cdots,\frac{d^n\mathbf{y}}{dx^n},x\right)dx-\int\limits_{x_1}^{x_2}F\left(y',\frac{d\mathbf{y'}}{dx'},\cdots,\frac{d^n\mathbf{y'}}{dx'^n},x'\right)dx'=0
+\end{displaymath}
+então o funcional independe das variáveis deslocadas e essas variáveis são constantes, alterações nos seus valores não alteram o funcional. Na mecânica de Lagrange, para o funcional Ação, considerando-se as transformações temporais e espaciais infinitesimais
+\begin{displaymath}
+\begin{cases}
+\mathbf{q}\to\mathbf{q}'(t)=\mathbf{q}+\varepsilon \bm{\varPsi}\\
+t\to t'=t+\varepsilon\chi(t)
+\end{cases}
+\end{displaymath}
+a invariância da ação pode ser encontrada pela condição
+\begin{displaymath}
+\int\limits_{t_1}^{t_2}L\left(\mathbf{q},\dot{\mathbf{q}},t\right)dt-\int\limits_{t_1'}^{t_2'}L\left(\mathbf{q}',\frac{d\mathbf{q}'}{dt'},t'\right)dt'=0
+\end{displaymath}
+a partir das transformações pode ser obtido
+\begin{displaymath}
+\frac{dt'}{dt}=1+\varepsilon\dot{\chi}\implies \frac{dt}{dt'}=\sum_{n=0}^{\infty}\binom{-1}{n}\varepsilon^n\chi^n=1-\varepsilon\dot{\chi}+\mathcal{O}\left[2\right]\approx 1-\varepsilon\dot{\chi}
+\end{displaymath}
+que em conjunto com
+\begin{align}
+\frac{d\mathbf{q}'}{dt'}=\frac{d\mathbf{q}'}{dt}\frac{dt}{dt'}&=\left(\dot{\mathbf{q}}+\varepsilon\dot{\bm{\varPsi}}\right)\left(1-\varepsilon\dot{\chi}\right)\\
+&=\dot{\mathbf{q}}+\varepsilon\left(\dot{\bm{\varPsi}}-\dot{\chi}\dot{\mathbf{q}}\right)-\varepsilon^2\dot{\bm{\varPsi}}\dot{\chi}\nonumber\\
+&=\dot{\mathbf{q}}+\varepsilon\left(\dot{\bm{\varPsi}}-\dot{\chi}\dot{\mathbf{q}}\right)=\dot{\mathbf{q}}+\varepsilon\bm{\beta}\nonumber
+\end{align}
+pode ser substituído na integral, a qual faremos expansão de Taylor
+\begin{align}
+\Delta S&=\int\limits_{t_1}^{t_2}L\left(\mathbf{q},\dot{\mathbf{q}},t\right)dt-\int\limits_{t_1}^{t_2}L\left(\mathbf{q}+\varepsilon\bm{\varPsi},\dot{\mathbf{q}}+\varepsilon\bm{\beta},t+\varepsilon\chi\right)\left(1-\varepsilon \dot{\chi}\right)dt\\
+&=\int\limits_{t_1}^{t_2}\left\{L\left(\mathbf{q},\dot{\mathbf{q}},t\right)-\left[L\left(\mathbf{q},\dot{\mathbf{q}},t\right)+\frac{\partial L}{\partial \mathbf{q}}\varepsilon\bm{\varPsi}+\frac{\partial L}{\partial \dot{\mathbf{q}}}\varepsilon\bm{\beta}+\frac{\partial L}{\partial t}\varepsilon\chi\right]\left(1-\varepsilon\dot{\chi}\right)\right\}dt \nonumber
+\end{align}
+pelo fato de ser uma transformação infinitesimal, os termos com $\varepsilon^2$ são desprezíveis. A condição de Noether é satisfeita se
+\begin{align*}
+\int\limits_{t_1}^{t_2}\left[\frac{\partial L}{\partial \mathbf{q}}\varepsilon\bm{\varPsi}+\frac{\partial L}{\partial \dot{\mathbf{q}}}\varepsilon\bm{\beta}+\frac{\partial L}{\partial t}\varepsilon\chi+L\varepsilon\dot{\chi}\right]dt&=0
+\end{align*}
+supõe-se que o integrando é contínuo e portanto para satisfazer a condição de Noether
+\begin{align}
+\frac{\partial L}{\partial \mathbf{q}}\bm{\varPsi}+\frac{\partial L}{\partial \dot{\mathbf{q}}}\bm{\beta}+\frac{\partial L}{\partial t}\chi&=\frac{\partial L}{\partial \dot{\mathbf{q}}}\left(\dot{\bm{\varPsi}}-\dot{\chi}\dot{\mathbf{q}}\right)+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\bm{\varPsi}-\chi\frac{dE}{dt}+\dot{\chi}L\\
+&=\frac{d}{dt}\left(\frac{\partial L}{\partial \mathbf{q}}\bm{\varPsi}\right)+\dot{\chi}\left(L-\frac{\partial L}{\partial \dot{\mathbf{q}}}\dot{\mathbf{q}}\right)-\chi\frac{dE}{dt}\nonumber\\
+&=\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\bm{\varPsi}-\chi E\right)=0
+\end{align}
+a condição de Noether, para invariância da
+ação sob uma transformação arbitrária é
+\begin{displaymath}
+\boxed{\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\bm{\varPsi}\right)=\frac{d}{dt}\left(\chi E\right)}
+\end{displaymath}
+\bigbreak
+Para um deslocamento arbitrário $\bm{\varPsi}=\delta \bm{\phi}\times \mathbf{q}$
+pelo teorema de Noether
+\begin{align}
+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\cdot \delta \bm{\phi}\times \mathbf{q}\right)&=-\frac{d}{dt}\left(\mathbf{q}\times \frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\cdot \delta \bm{\phi}=0
+\end{align}
+dado momento generalizado $$\displaystyle \mathbf{p}\equiv\frac{\partial L}{\partial \dot{\mathbf{q}}}$$
+reescrevemos o produto em termos de $\mathbf{p}$
+\begin{align}
+\frac{d}{dt}\left(\mathbf{q}\times \mathbf{p}\right)\cdot \delta \bm{\phi}&=\frac{d\mathbf{N}}{dt}\cdot \delta \bm{\phi}=0
+\end{align}
+portanto o momento angular, para uma transformação de rotação arbitrária por um ângulo de $\delta \phi$ conserva-se.
+\chapter{Prova - Princípio de Hamilton}
+Verificamos que a condição para que a ação seja um extremo é encontrada pela primeira variação da ação
+\begin{align*}
+\frac{\delta S}{\delta q}&=0
+\end{align*}
+verificamos os termos de ordem maior para ver se trata-se de um mínimo ou máximo.
+\begin{align}
+S\left[\mathbf{q}+\delta \mathbf{q}\right]-S\left[\mathbf{q}\right]&=\int\limits_{t_1}^{t_2}L\left(\mathbf{q}+\delta \mathbf{q},\dot{\mathbf{q}}+\delta \dot{\mathbf{q}},t\right)dt-\int\limits_{t_1}^{t_2}L\left(\mathbf{q},\dot{\mathbf{q}},t\right)\\
+&=\int\limits_{t_1}^{t_2}\sum_{n=0}^{\infty }\sum_{j=0}^{n}\frac{1}{n!}\binom{j}{n}\left[\frac{\partial^nL}{\partial \mathbf{q}^{n-j}\partial \dot{\mathbf{q}}^{j}}\left(\mathbf{q}+\delta \mathbf{q}\right)^n\left(\dot{\mathbf{q}}+\delta \dot{\mathbf{q}}\right)^j-\frac{\partial^nL}{\partial \mathbf{q}^n\partial \dot{\mathbf{q}}_i^{j}}\mathbf{q}^{n-j}\dot{\mathbf{q}}^{j}\right]dt\nonumber
+\end{align}
+desprezamos os termos de ordem superior a 3
+\begin{align}
+\int\limits_{t_2}^{t_2}\left[\frac{\partial L}{\partial \mathbf{q}}\delta \mathbf{q}+\frac{\partial L}{\partial \dot{\mathbf{q}}}\delta\dot{\mathbf{q}}+\frac{1}{2!}\frac{\partial^2L}{\partial \mathbf{q}^2}\delta \mathbf{q}^2+\frac{\partial^2L}{\partial \mathbf{q}\partial\dot{\mathbf{q}}}\delta \mathbf{q}\delta\dot{\mathbf{q}}+\frac{1}{2!}\frac{\partial^2L}{\partial \dot{\mathbf{q}}^2}\delta \dot{\mathbf{q}}^2\right]dt
+\label{segacao1}
+\end{align}
+os dois primeiros termos devem ser igual a zero pois a curva $\mathbf{q}$ é uma condição de extremo
+\begin{align*}
+\int\limits_{t_1}^{t_2}\left[\frac{\partial L}{\partial \mathbf{q}}\delta \mathbf{q}+\frac{\partial L}{\partial \dot{\mathbf{q}}}\delta \dot{\mathbf{q}}\right]\hat{\mathbf{q}}_idt&=\int\limits_{t_1}^{t_2}\frac{\partial L}{\partial \mathbf{q}}\delta \mathbf{q}dt+\left.\frac{\partial L}{\partial \dot{\mathbf{q}}}\delta \mathbf{q}\right|_{t_1}^{t_2} -\int\limits_{t_2}^{t_1}\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\delta \mathbf{q}dt\\
+&=\int\limits_{t_1}^{t_2}\left[\frac{\partial L}{\partial \mathbf{q}}-\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\right]\delta \mathbf{q}dt=0
+\end{align*}
+e a \ref{segacao1} torna-se
+\begin{align}
+&\int\limits_{t_2}^{t_2}\left\{\left[\frac{\partial L}{\partial \mathbf{q}}-\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\mathbf{q}}}\right)\right]\delta \mathbf{q}+\frac{1}{2!}\frac{\partial^2L}{\partial \mathbf{q}^2}\delta \mathbf{q}^2+\frac{\partial^2L}{\partial \mathbf{q}\partial\dot{\mathbf{q}}}\delta \mathbf{q}\delta\dot{\mathbf{q}}+\frac{1}{2!}\frac{\partial^2L}{\partial \dot{\mathbf{q}}^2}\delta \dot{\mathbf{q}}^2\right\}dt\\
+=&\int\limits_{t_1}^{t_2}\left[\frac{1}{2!}\frac{\partial^2L}{\partial \mathbf{q}^2}\delta \mathbf{q}^2+\frac{\partial^2L}{\partial \mathbf{q}\partial\dot{\mathbf{q}}}\delta \mathbf{q}\delta\dot{\mathbf{q}}+\frac{1}{2!}\frac{\partial^2L}{\partial \dot{\mathbf{q}}^2}\delta \dot{\mathbf{q}}^2\right]dt=\delta S+\delta^2S=\delta^2S
+\end{align}
+por causa do princípio de Hamilton $\delta S=0$, a segunda variação da ação é
+\begin{align}
+\delta^2S&=\int\limits_{t_1}^{t_2}\left[\frac{1}{2!}\frac{\partial^2L}{\partial \mathbf{q}^2}\delta \mathbf{q}^2+\frac{\partial^2L}{\partial \mathbf{q}\partial\dot{\mathbf{q}}}\delta \mathbf{q}\delta\dot{\mathbf{q}}+\frac{1}{2!}\frac{\partial^2L}{\partial \dot{\mathbf{q}}^2}\delta \dot{\mathbf{q}}^2\right]dt
+\end{align}
+definimos a variação de $q_i$ pela transformada discreta de Fourier
+\begin{equation}
+\delta q_i=\sum_{n=0}^{\infty}a_n\sen\left(\pi n\left[\frac{t-t_1}{t_2-t_1}\right]\right)
+\end{equation}
+que satisfaz as condições de fronteira
+\begin{displaymath}
+\delta q_i\left(t_1\right)=0=\delta q_i\left(t_2\right)
+\end{displaymath}
+portanto
+\begin{equation}
+\delta \dot{q}_i=\sum_{n=0}^{\infty}a_n\frac{\pi n}{t_2-t_1}\cos\left(\pi n\left[\frac{t-t_1}{t_2-t_1}\right]\right)
+\end{equation}
+a segunda variação da ação é reescrita
+\begin{align*}
+\delta^2S&=\frac{1}{2}\int\limits_{t_1}^{t_2}\sum_{n=0}^{\infty}\sum_{m=0}^{\infty}a_{n}a_{m}\left\{\frac{\partial^2L}{\partial \mathbf{q}^2}\sen\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\sen\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]\right.\\
+&\left.+2\frac{\pi^2m}{\left(t_2-t_1\right)^2}\frac{\partial^2L}{\partial \mathbf{q}\partial \dot{\mathbf{q}}}\sen\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\cos\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]\right.\\
+&\left.+\frac{\pi m}{\left(t_2-t_1\right)}\frac{\partial^2L}{\partial \dot{\mathbf{q}}^2}\cos\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\cos\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\right\}dt
+\end{align*}
+seno e cosseno são funções ortogonais
+\begin{align}
+\int\limits_{t_1}^{t_2}\sen\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\sen\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]dt&=\left(t_2-t_1\right)\delta_{mn}\\
+\int\limits_{t_1}^{t_2}\cos\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\cos\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]dt&=\left(t_2-t_1\right)\delta_{mn}\\
+\int\limits_{t_1}^{t_2}\sen\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\cos\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]dt&=0
+\end{align}
+com
+\begin{align*}
+\alpha_{mn}&=\frac{1}{2}\int\limits_{t_1}^{t_2}\frac{\partial^2L}{\partial \mathbf{q}^2}\sen\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\sen\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]dt\\
+\beta_{mn}&=\frac{\pi m}{2\left(t_2-t_1\right)}\int\limits_{t_1}^{t_2}\frac{\partial^2L}{\partial \mathbf{q}\partial \dot{\mathbf{q}}}\sen\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\cos\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]dt\\
+\gamma_{mn}&=\frac{\pi^2mn}{2\left(t_2-t_1\right)^2}\int\limits_{t_1}^{t_2}\frac{\partial^2L}{\partial \dot{\mathbf{q}}^2}\cos\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\cos\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]dt
+\end{align*}
+a segunda variação da ação é, portanto:
+\begin{displaymath}
+\delta^2S=a_n\Gamma_{mn}a_m
+\end{displaymath}
+tal que
+\begin{displaymath}
+\Gamma_{mn}=\alpha_{mn}+2\beta_{mn}+\gamma_{mn}
+\end{displaymath}
+já sabemos que $S$ é estacionária para $\mathbf{q}$, se $$\delta^2S>0$$ $\delta S$ é um mínimo ou um máximo se $$\delta^2S<0$$
+
+Essa condição é análoga ao o Teorema de Morse: para um ponto crítico qualquer de $f(x_i,x_j)$, se $\Gamma>0$ esse ponto é um ponto de mínimo ou se $\Gamma<0$ um ponto de máximo,
+\begin{displaymath}
+\Gamma=x_i\frac{\partial^2f}{\partial x_i\partial x_j}x_j=x_jS_{ij}x_i=x_jM^{*}DM x_i=\lambda_ix_jx_i
+\end{displaymath}
+implicando na condição de que se $\lambda_n$ são os autovalores da matriz Hessiana\footnote{A matriz Hessiana é simétrica e diagonalizável.} então para
+$$\lambda_n>0,~~\forall n\in\mathbb{N}$$ é um ponto de mínimo, para
+$$\lambda_n<0,~~\forall n\in\mathbb{N}$$ um ponto de máximo. No caso de autovalores com sinais diferentes trata-se de um ponto de sela.
+\bigbreak
+A segunda variação da ação de uma partícula livre pode ser calculada a partir da sua lagrangiana
+\begin{displaymath}
+L=\frac{1}{2}m_0\dot{\mathbf{q}}^2
+\end{displaymath}
+caso satisfaça a condição de estacionariedade, a primeira variação da ação é nula
+\begin{displaymath}
+\delta S=0
+\end{displaymath}
+avalia-se as derivadas de segunda ordem da lagrangiana a fim de definir, a partir das equações da segunda variação encontradas, qual tipo de extremo a ação possui para essa lagrangiana
+\begin{align*}
+\frac{\partial^2L}{\partial \mathbf{q}^2}&=0\\
+\frac{\partial^2L}{\partial \mathbf{q}\partial \dot{\mathbf{q}}}&=0\\
+\frac{\partial^2L}{\partial \dot{\mathbf{q}}^2}&=m_0
+\end{align*}
+a segunda variação da ação é
+\begin{align}
+\delta^2S&=a_n\frac{\pi^2mn}{2\left(t_2-t_1\right)^2}m_0\int\limits_{t_1}^{t_2}\cos\left[\pi n\left(\frac{t-t_1}{t_2-t_1}\right)\right]\cos\left[\pi m\left(\frac{t-t_1}{t_2-t_1}\right)\right]dta_{m}\\
+&=a_n\frac{\pi^2m_0mn}{2\left(t_2-t_1\right)}\delta_{mn}a_{m}=a_n\frac{\pi^2n^2m_0}{2\left(t_2-t_1\right)}a_n=\Lambda_n^{*}D_{nn}\Lambda_n=\bm{\Lambda}^*\mathbf{D}\bm{\Lambda}
+\end{align}
+a matriz $\mathbf{D}$ é diagonal
+\begin{displaymath}
+\delta^2S=\bm{\Lambda}^{*}
+\begin{bmatrix}
+\frac{\pi^2m_0}{2\left(t_2-t_1\right)}&0&0&\cdots&0\\
+0&\frac{2\pi^2m_0}{\left(t_2-t_1\right)}&0&\cdots&0\\
+0&0&\frac{9\pi^2m_0}{2\left(t_2-t_1\right)}&\cdots&0\\
+\vdots&&&\ddots&\vdots\\
+0&0&0&\cdots&\frac{n^2\pi^2m_0}{2\left(t_2-t_1\right)}
+\end{bmatrix}\bm{\Lambda}
+\end{displaymath}
+ao verificar a condição de que $$\mathbf{D}_n=\frac{\pi^2n^2m_0}{2\left(t_2-t_1\right)}>0$$ pelo fato de $m_0\geq0$, a ação da partícula livre é um mínimo para o intervalo $t_1<t<t_2$.
+
+Há alguns casos especiais, por exemplo, o oscilador harmônico onde o princípio de Hamilton é válido apenas em algum determinado intervalo. Se
+\begin{equation}
+L=\frac{1}{2}m_0\dot{\mathbf{q}}-\frac{1}{2}k\mathbf{q}^2
+\end{equation}
+é a lagrangiana do oscilador harmônico, após verificar que a primeira variação da ação é um extremo para $\mathbf{q}$
+\begin{equation}
+\delta S=0
+\end{equation}
+a segunda variação, de maneira análoga à da partícula livre, é
+\begin{equation}
+\delta^2S=a_n\left[m_0\frac{\pi^2nm-\omega_0^2\left(t_2-t_1\right)^2}{2\left(t_2-t_1\right)}\delta_{mn}\right]a_m=\Lambda_{n}^{*}D_{nn}\Lambda_n
+\end{equation}
+cuja matriz  $\mathbf{D}$ é
+\begin{align*}
+\mathbf{D}&=\frac{m_0}{2\left(t_2-t_1\right)}\begin{bmatrix}
+\pi^2-\omega_0^2\left(t_2-t_1\right)^2&0&0&\cdots&0\\
+0&\pi^2 4-\omega_0^2\left(t_2-t_1\right)^2&0&\cdots&0\\
+0&0&\pi^29-\omega_0^2\left(t_2-t_1\right)^2&\cdots&0\\
+\vdots&&&\ddots&\vdots\\
+0&0&0&\cdots&\pi^2n^2-\omega_0^2\left(t_2-t_1\right)^2
+\end{bmatrix}
+\end{align*}
+a ação do oscilador será um mínimo apenas em um certo intervalo de tempo
+\begin{displaymath}
+t_2-t_1<\frac{\pi n}{\omega_0}
+\end{displaymath}
+e o princípio de Hamilton, para o oscilador harmônico, só é válido para  $$t_2<t_1+\pi n\sqrt{\frac{m_0}{k}}$$
+\end{apendicesenv}
+% ---
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+\cftinserthook{toc}{AAA}
+% ---
+% Inicia os anexos
+% ---
+%\anexos
+%\begin{anexosenv}
+
+% ---
+%\chapter{Cras non urna sed feugiat cum sociis natoque penatibus et magnis dis
+%parturient montes nascetur ridiculus mus}
+% ---
+
+%\lipsum[31]
+
+%\end{anexosenv}
+
+
+\end{document}
